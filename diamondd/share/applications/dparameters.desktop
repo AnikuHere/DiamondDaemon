@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=dParameters
+Comment=Settings for Diamond Daemon and linked Diamond apps
+Exec=dparameters
+Icon=preferences-system
+Terminal=false
+Categories=Settings;System;

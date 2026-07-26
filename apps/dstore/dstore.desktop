@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=dSTORE
+Exec=dstore
+Icon=system-software-install
+Terminal=false
+Categories=System;PackageManager;

@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=dLENS
+Exec=dlens
+Icon=camera-photo
+Terminal=false
+Categories=Graphics;Photography;

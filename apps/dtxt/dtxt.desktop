@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=dTXT
+Exec=dtxt
+Icon=accessories-text-editor
+Terminal=false
+Categories=Development;TextEditor;

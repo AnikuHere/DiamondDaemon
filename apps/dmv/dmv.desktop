@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=dMV
+Exec=dmv
+Icon=applications-multimedia
+Terminal=false
+Categories=AudioVideo;VideoEditor;

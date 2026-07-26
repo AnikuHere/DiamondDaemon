@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=dSnappy
+Exec=dsnappy
+Icon=applets-screenshooter
+Terminal=false
+Categories=Graphics;Utility;

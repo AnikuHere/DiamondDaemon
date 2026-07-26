@@ -1,0 +1,139 @@
+{
+  "settings": {
+    "flathub_enabled": true,
+    "snap_enabled": false,
+    "start_on_boot": true,
+    "use_diamondd_init": false,
+    "systemd_fallback_mode": "auto",
+    "systemd_manual_memory_mb": 1024,
+    "systemd_manual_cpu_percent": 50
+  },
+  "apps": [
+    {
+      "id": "dstore",
+      "name": "dSTORE",
+      "desc": "Application store fetching apps from Flathub and optionally Canonical Snap",
+      "exec": "dstore",
+      "enabled": true,
+      "installed": false,
+      "category": "System",
+      "permissions": {
+        "system_info": "ask",
+        "list_apps": "ask",
+        "admin": "ask"
+      }
+    },
+    {
+      "id": "dtxt",
+      "name": "dTXT",
+      "desc": "Text editor for simple text and coding",
+      "exec": "dtxt",
+      "enabled": true,
+      "installed": false,
+      "category": "Development",
+      "permissions": {
+        "system_info": "ask",
+        "list_apps": "ask",
+        "admin": "ask"
+      }
+    },
+    {
+      "id": "dmic",
+      "name": "dMIC",
+      "desc": "Voice recorder app",
+      "exec": "dmic",
+      "enabled": true,
+      "installed": false,
+      "category": "Multimedia",
+      "permissions": {
+        "system_info": "ask",
+        "list_apps": "ask",
+        "admin": "ask"
+      }
+    },
+    {
+      "id": "dsnappy",
+      "name": "dSnappy",
+      "desc": "Screen recording and screenshot app, Diamond Daemon edition",
+      "exec": "dsnappy",
+      "enabled": true,
+      "installed": false,
+      "category": "Multimedia",
+      "permissions": {
+        "system_info": "ask",
+        "list_apps": "ask",
+        "admin": "ask"
+      }
+    },
+    {
+      "id": "dlens",
+      "name": "dLENS",
+      "desc": "Camera and image search routed through Google Lens or Bing",
+      "exec": "dlens",
+      "enabled": true,
+      "installed": false,
+      "category": "Graphics",
+      "permissions": {
+        "system_info": "ask",
+        "list_apps": "ask",
+        "admin": "ask"
+      }
+    },
+    {
+      "id": "dmv",
+      "name": "dMV",
+      "desc": "Video editor",
+      "exec": "dmv",
+      "enabled": true,
+      "installed": false,
+      "category": "Multimedia",
+      "permissions": {
+        "system_info": "ask",
+        "list_apps": "ask",
+        "admin": "ask"
+      }
+    },
+    {
+      "id": "dplay",
+      "name": "dPlay",
+      "desc": "Game launcher",
+      "exec": "dplay",
+      "enabled": true,
+      "installed": false,
+      "category": "Games",
+      "permissions": {
+        "system_info": "ask",
+        "list_apps": "ask",
+        "admin": "ask"
+      }
+    },
+    {
+      "id": "daf",
+      "name": "dAF",
+      "desc": "App finder",
+      "exec": "daf",
+      "enabled": true,
+      "installed": false,
+      "category": "System",
+      "permissions": {
+        "system_info": "ask",
+        "list_apps": "ask",
+        "admin": "ask"
+      }
+    },
+    {
+      "id": "ddates",
+      "name": "dDates",
+      "desc": "Calendar app",
+      "exec": "ddates",
+      "enabled": true,
+      "installed": false,
+      "category": "Office",
+      "permissions": {
+        "system_info": "ask",
+        "list_apps": "ask",
+        "admin": "ask"
+      }
+    }
+  ]
+}

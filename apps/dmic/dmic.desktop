@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=dMIC
+Exec=dmic
+Icon=audio-input-microphone
+Terminal=false
+Categories=AudioVideo;Recorder;

@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=dDates
+Exec=ddates
+Icon=office-calendar
+Terminal=false
+Categories=Office;Calendar;

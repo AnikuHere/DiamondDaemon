@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=dAF
+Exec=daf
+Icon=system-search
+Terminal=false
+Categories=System;Utility;

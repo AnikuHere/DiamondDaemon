@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=dPlay
+Exec=dplay
+Icon=applications-games
+Terminal=false
+Categories=Game;
