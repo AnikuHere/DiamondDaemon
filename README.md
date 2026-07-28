@@ -124,82 +124,53 @@ winemenubuilder's generated `.desktop` entries), Waydroid (`waydroid app
 list`), and Bottles (`bottles-cli`, direct or via Flatpak) in addition to
 the existing desktop-entry, Steam, and Lutris scans. The Waydroid and
 Bottles output-parsing is based on their documented/typical CLI output
-format — I don't have a live Waydroid or Bottles setup to test against from
-here, so if either comes back empty on your machine when it shouldn't,
-that's the first place to check.
+format. It is known that Bottles and Wine scanning may be broken so dont expect clear outputs.
 
-## dMonjav — important scope notes
+# What to do if a registration error appears
 
-I cloned your actual Monjav repo to build this, so this is grounded in the
-real source, not a guess. Three things worth knowing before you use it:
+If opening one of the DiamondD appplications results in showing a Diamond Daemon registration error, it means this application isnt in DiamondD's app list, found in dParameters. A quick command that can fix this, rechecks all apps for Diamond Daemon applications and then restarts diamondd.
 
-1. **No Rust toolchain was available in the sandbox this was built in**, and
-   its network allowlist doesn't include rustup's installer domain, so the
-   vendored source and build script are written correctly against what's in
-   the repo, but **not compiled or tested here.** `dmonjav/build.sh` handles
-   the known `Cargo.toml`-expects-`src/main.rs` layout issue your own README
-   flags (the vendored copy already has `main.rs` moved into `src/`), and
-   retries with the `indexmap` pin your README also mentions if the first
-   build fails. If it still doesn't build, whatever cargo prints is the next
-   thing to debug from — I can help with that directly if you paste the
-   error.
-2. **Current Monjav has no theme/config system in its source** — I checked
-   (`grep`'d for theme/color code, found none). So "same themes as dTXT"
-   applies to the dMonjav *launcher window* I built around it (Dark, Medium
-   Dark, Coder/Matrix, COTR via the shared theme module), not to Monjav's
-   own rendering. If you add theme support to Monjav itself later, the
-   launcher is a natural place to wire a `--theme` flag through.
-3. **`src/main.rs` as it exists right now doesn't open an interactive
-   window** — it runs a boot self-test (parses a hardcoded Xencom stream,
-   prints the result, exits). The dMonjav launcher runs it inside a terminal
-   emulator so you can see that output, rather than pretending it's a live
-   3D viewer yet.
+```
+python3 - <<'EOF'
+import sys, os, json
+sys.path.insert(0, os.path.expanduser("~/.local/share/diamondd/bin"))
+from diamondd_common import load_registry, save_registry, DEFAULT_REGISTRY_PATH
+
+registry = load_registry()
+with open(DEFAULT_REGISTRY_PATH) as f:
+    defaults = json.load(f)
+
+existing_ids = {a["id"] for a in registry["apps"]}
+added = [app["id"] for app in defaults["apps"] if app["id"] not in existing_ids]
+registry["apps"] += [app for app in defaults["apps"] if app["id"] not in existing_ids]
+
+save_registry(registry)
+print("Added:", added)
+EOF
+```
+
+And then:
+
+```
+pkill -f diamondd.py
+sleep 1
+diamondd &
+```
+If it doesnt work, restart the whole registery:
+
+```
+rm ~/.config/diamondd/registry.json
+pkill -f diamondd.py
+sleep 1
+diamondd &
+```
+
+If any other issues arise, make a pull request.
+
 
 ## dTerminal — why it exists and how it actually works
 
-While building dMonjav, it became clear Monjav's own `main.rs` doesn't open
-an interactive window yet (see above), and `monjav-core` itself has no
-windowing/GPU rendering backend wired up either — `render/mod.rs` and
-`engine.rs` only compute quad geometry and raycasting math, nothing draws
-pixels. So dTerminal is a from-scratch terminal that implements the Xencom
-protocol independently, in Python, rather than depending on Monjav's Rust
-engine at all:
-
-- It forks a real shell (`$SHELL`) onto its own PTY (`pty.fork()`), so it's a
-  genuinely usable terminal — not a wrapper around another terminal emulator.
-- It renders that PTY's output through **VTE** (`gir1.2-vte-2.91`) for real
-  ANSI/color/cursor support when installed, falling back to a plain text
-  view if VTE isn't available.
-- In parallel, every byte from the shell is scanned by a Python
-  re-implementation of Monjav's actual lexer rules (`protocol/lexer.rs`,
-  read directly from your repo to match its tokenization exactly — the
-  `\x1b]Xencom;...\x07` OSC prefix/terminator, the `3SD define (tag N)` /
-  `Point X- x,y,z` / `follow ...` line grammar from `syntax.md`). Anything
-  that isn't a Xencom block passes through to the terminal display
-  unchanged; anything that is gets turned into a 3D quad.
-- Quads render in a side panel via basic yaw/pitch perspective projection
-  (drag to rotate) — no GPU, just Cairo and trig, since none of Monjav's own
-  render backend exists yet to depend on.
-- Clicking inside a quad that has a `bind action` computes its UV coordinate
-  (barycentric, quad split into two triangles) and writes the exact reverse
-  event format `syntax.md` specifies
-  (`\x1b[XencomAction:<name>;uv=<u>,<v>;tag=<id>\x07`) back to the shell's
-  stdin — so the round-trip input handling described in your own spec
-  actually works, not just the one-way rendering.
-
-Worth knowing: this was written directly against your lexer's source and
-your protocol doc, and it compiles, but there's no GTK display in the
-sandbox this was built in, so the VTE integration, PTY resize handling, and
-click-to-UV math haven't been run against a live X11/Wayland session. If the
-3D panel or input round-trip doesn't behave exactly right on first run,
-that's the part to test first and tell me about.
-
-
-
-Every app imports `diamondd_client.py` and calls `require_diamondd("<id>",
-"<Name>")` before building any UI. That call connects to the daemon's Unix
-socket (auto-starting it if needed), confirms the app is registered and
-enabled, and exits with an error dialog if either check fails.
+Because Monjav isnt finished, dTerminal was built - a lightweight terminal for DiamondD. Yes, it includes themes. shocking, right?
 
 ## System info & permissions API
 
